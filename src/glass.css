@@ -1,0 +1,65 @@
+/* ===========================
+   Cards (base "glass" material — backdrop-filter blur/tint + inset highlight)
+   =========================== */
+.card {
+  border-radius:20.7px;
+  padding:2.3rem;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.35) inset,
+    0 18px 40px rgba(0,0,0,.22);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.38);
+  color:#fff;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover {
+  transform:translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.4) inset,
+    0 22px 46px rgba(0,0,0,.26);
+}
+.card h2 {
+  font-weight:600;
+  font-size:clamp(1.725rem,3.45vw,2.3rem);
+  line-height:1.1;
+  margin:0 0 .8625rem;
+}
+.card p {
+  margin:0 0 1.4375rem;
+  color:rgba(255,255,255,.9);
+  line-height:1.45;
+}
+
+/* ===========================
+   Liquid glass cards
+   =========================== */
+/* Three nested layers, each owning exactly one effect — an SVG filter and
+   backdrop-filter can't safely share a compositing layer with each other or
+   with a transform (it breaks backdrop-filter's background sampling), so:
+     .glass-wrap  — press-driven squish transform + the drop shadow
+     .glass-dent  — the SVG displacement filter (hover dent)
+     .glass-inner — backdrop-filter blur/tint/border (the actual glass), via LiquidGlassCard.tsx */
+.glass-wrap {
+  border-radius:20.7px;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);
+  transition:box-shadow .18s ease;
+}
+.glass-wrap:hover {
+  box-shadow:0 22px 46px rgba(0,0,0,.26);
+}
+.glass-dent {
+  border-radius:20.7px;
+  /* Clip the SVG-displaced output to the card's own rounded silhouette —
+     without this, pixels dragged by the dent near an edge can paint past
+     the card's boundary into the shadow/gap area below it. */
+  overflow:hidden;
+}
+.glass-inner.card {
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset;
+}
+.glass-inner.card:hover {
+  /* superseded by the JS-driven hover dent + press squish */
+  transform:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset;
+}
